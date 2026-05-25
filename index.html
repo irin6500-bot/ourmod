@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oreo Empire • Staff Recruitment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* 🌌 BACKGROUND */
+.bg{
+  position:fixed;
+  inset:0;
+  background:url("https://img.magnific.com/free-photo/milky-way-full-stars-space_181624-2599.jpg?semt=ais_hybrid&w=740&q=80") center/cover no-repeat;
+  filter:brightness(0.45) contrast(1.1);
+  transform:scale(1.05);
+  z-index:-3;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(120,160,255,0.25), transparent 45%),
+    radial-gradient(circle at 80% 60%, rgba(255,140,200,0.12), transparent 50%),
+    rgba(0,0,0,0.55);
+  z-index:-2;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:100px 20px;
+}
+
+.hero h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(40px,8vw,85px);
+  letter-spacing:2px;
+}
+
+.hero p{
+  max-width:650px;
+  margin:20px auto;
+  color:rgba(255,255,255,0.75);
+  line-height:1.7;
+}
+
+.btn{
+  margin-top:25px;
+  padding:14px 28px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  background:white;
+  color:black;
+  transition:0.25s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+}
+
+/* PAGE */
+.page{
+  display:none;
+  min-height:100vh;
+  padding:100px 5%;
+}
+
+.active{display:block;}
+
+.title{
+  text-align:center;
+  font-family:'Cinzel',serif;
+  font-size:clamp(30px,5vw,48px);
+  margin-bottom:25px;
+}
+
+/* FORM */
+.form-box{
+  max-width:900px;
+  margin:auto;
+  padding:30px;
+  border-radius:22px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter:blur(20px);
+  box-shadow:0 0 60px rgba(0,0,0,0.4);
+}
+
+label{
+  font-size:13px;
+  opacity:0.85;
+}
+
+input,textarea{
+  width:100%;
+  margin:8px 0 16px;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(0,0,0,0.25);
+  color:white;
+  outline:none;
+}
+
+textarea{
+  min-height:110px;
+  resize:none;
+}
+
+/* 🎯 ACTIVITY (3 OPTIONS) */
+.activity{
+  display:flex;
+  gap:10px;
+  margin:10px 0 18px;
+}
+
+.activity input{
+  display:none;
+}
+
+.activity label{
+  flex:1;
+  text-align:center;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.15);
+  background:rgba(0,0,0,0.2);
+  cursor:pointer;
+  transition:0.2s;
+  font-size:14px;
+}
+
+.activity input:checked + label{
+  background:white;
+  color:black;
+}
+
+/* SUBMIT */
+.submit{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:14px;
+  background:white;
+  color:black;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.status{
+  text-align:center;
+  margin-top:10px;
+  opacity:0.8;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .activity{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <h1>OREO EMPIRE</h1>
+    <p>Elite Staff Recruitment Portal. Apply to join the moderation team.</p>
+    <button class="btn" onclick="openForm()">Apply Now</button>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="page" id="formPage">
+
+  <h1 class="title">Staff Application</h1>
+
+  <div class="form-box">
+
+    <form id="form">
+
+      <label>Full Name</label>
+      <input id="name" required>
+
+      <label>Discord Username</label>
+      <input id="username" required>
+
+      <label>Discord User ID</label>
+      <input id="userid" required>
+
+      <label>Age</label>
+      <input id="age" required>
+
+      <label>Server Duration</label>
+      <input id="join" required>
+
+      <label>About You</label>
+      <textarea id="about" required></textarea>
+
+      <label>Moderation Experience</label>
+      <textarea id="experience"></textarea>
+
+      <label>Why should we choose you?</label>
+      <textarea id="why" required></textarea>
+
+      <label>Discord Activity Level</label>
+
+      <div class="activity">
+
+        <input type="radio" id="active" name="act" value="Active">
+        <label for="active">Active</label>
+
+        <input type="radio" id="semi" name="act" value="Semi Active">
+        <label for="semi">Semi</label>
+
+        <input type="radio" id="none" name="act" value="None">
+        <label for="none">None</label>
+
+      </div>
+
+      <button class="submit">Submit Application</button>
+
+      <div class="status" id="status"></div>
+
+    </form>
+
+  </div>
+</section>
+
+<script>
+
+const WEBHOOK_URL = "https://discord.com/api/webhooks/1508583373076172951/cVRFaLG6d8iHw28xNsTdgz4f8PwiVIVlf8ZzS3Sj3mQcZWcBChj_CnHW4UmwNU8S8sIc";
+
+function openForm(){
+  document.getElementById("home").style.display="none";
+  document.getElementById("formPage").classList.add("active");
+}
+
+document.getElementById("form").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+
+  const activity = document.querySelector('input[name="act"]:checked')?.value || "Not Selected";
+
+  const data = {
+    content: " # New Staff Application",
+    embeds: [{
+      title: "Oreo Empire Recruitment",
+      color: 0xffffff,
+      fields: [
+        {name:"Name", value:document.getElementById("name").value},
+        {name:"Username", value:document.getElementById("username").value},
+        {name:"User ID", value:document.getElementById("userid").value},
+        {name:"Age", value:document.getElementById("age").value},
+        {name:"Duration", value:document.getElementById("join").value},
+        {name:"About", value:document.getElementById("about").value},
+        {name:"Experience", value:document.getElementById("experience").value || "None"},
+        {name:"Reason", value:document.getElementById("why").value},
+        {name:"Activity", value:activity}
+      ]
+    }]
+  };
+
+  document.getElementById("status").innerText = "Sending...";
+
+  try {
+    const res = await fetch(WEBHOOK_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data)
+    });
+
+    if(res.ok){
+      document.getElementById("status").innerText = "Application submitted successfully!";
+      e.target.reset();
+    } else {
+      document.getElementById("status").innerText = "Webhook error!";
+    }
+
+  } catch(err){
+    document.getElementById("status").innerText = "Failed to send!";
+  }
+
+});
+
+</script>
+
+</body>
+</html>
